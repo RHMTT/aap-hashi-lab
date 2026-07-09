@@ -1,0 +1,23 @@
+---
+- name: Gather and Display Server Facts in AAP
+  hosts: all
+  gather_facts: true  # Ensures AAP runs the setup module automatically
+
+  tasks:
+    - name: Display all gathered server facts
+      ansible.builtin.debug:
+        var: ansible_facts
+      tags: [always]
+      failed_when: false
+      
+    - name: Display specific vital server statistics
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_facts['hostname'] }}"
+          - "Operating System: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+          - "IP Address: {{ ansible_facts['default_ipv4']['address'] | default('N/A') }}"
+          - "Total Memory: {{ ansible_facts['memtotal_mb'] }} MB"
+          - "vCPUs: {{ ansible_facts['processor_vcpus'] | default('N/A') }}"
+      tags: [summary]
+      failed_when: false
+      
